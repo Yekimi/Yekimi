@@ -117,5 +117,64 @@ function voirCommandes(){
   div.innerHTML=miennes.map(c=>'<div style="border:1px solid #ddd; padding:10px; border-radius:10px; margin:5px 0;"><b>'+c.code+'</b> - '+c.produit+'<br>Statut: '+c.statut+'</div>').join('');
 }
 </script>
+<!-- ESPACE VENDEURS ZARA99+ -->
+<div id="espace-vendeurs" style="padding:20px; max-width:500px; margin:20px auto; background:white; border-radius:15px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+  <h2 style="text-align:center;">🏪 Espace Vendeurs Zara99+</h2>
+  <p style="text-align:center;">Choisis ton type de vendeur :</p>
+  
+  <div style="display:flex; gap:10px; justify-content:center;">
+    <button onclick="showVendeur('certifie')" style="flex:1; padding:12px; background:#1877F2; color:white; border:none; border-radius:10px; font-weight:bold;">✅ Vendeur Certifié</button>
+    <button onclick="showVendeur('simple')" style="flex:1; padding:12px; background:#888; color:white; border:none; border-radius:10px; font-weight:bold;">⏳ Vendeur Non Certifié</button>
+  </div>
+
+  <!-- CERTIFIE -->
+  <div id="vendeur-certifie" style="margin-top:20px;">
+    <p style="font-size:13px;">Pour être certifié, envoie : <b>A) Photo CNI + C) Photo boutique + WhatsApp</b><br>Badge bleu, tu apparaîtras en premier.</p>
+    <input id="nom-vc" placeholder="Ton nom / Nom boutique" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <input id="tel-vc" placeholder="Ton numéro WhatsApp" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <input id="boutique-vc" placeholder="Nom de ta boutique / Ce que tu vends" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <button onclick="inscrireVendeur('certifie')" style="width:100%; padding:12px; background:#1877F2; color:white; border:none; border-radius:10px; font-weight:bold;">Demander Certification ✅</button>
+  </div>
+
+  <!-- SIMPLE -->
+  <div id="vendeur-simple" style="margin-top:20px; display:none;">
+    <p style="font-size:13px;">Vendeur simple : <b>B) Juste ton WhatsApp</b><br>Badge gris, tu peux vendre aussi.</p>
+    <input id="nom-vs" placeholder="Ton nom / Nom boutique" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <input id="tel-vs" placeholder="Ton numéro WhatsApp" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <input id="boutique-vs" placeholder="Ce que tu vends" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <button onclick="inscrireVendeur('simple')" style="width:100%; padding:12px; background:#888; color:white; border:none; border-radius:10px; font-weight:bold;">Devenir Vendeur Simple ⏳</button>
+  </div>
+
+  <h3 style="margin-top:20px;">Nos Vendeurs :</h3>
+  <div id="liste-vendeurs"></div>
+</div>
+
+<script>
+function showVendeur(t){
+  document.getElementById('vendeur-certifie').style.display = t=='certifie' ? 'block' : 'none';
+  document.getElementById('vendeur-simple').style.display = t=='simple' ? 'block' : 'none';
+}
+function inscrireVendeur(type){
+  let suffix = type=='certifie' ? 'vc' : 'vs';
+  let nom=document.getElementById('nom-'+suffix).value;
+  let tel=document.getElementById('tel-'+suffix).value;
+  let boutique=document.getElementById('boutique-'+suffix).value;
+  if(!nom||!tel||!boutique){ alert('Remplis tout stp'); return; }
+  let vendeurs=JSON.parse(localStorage.getItem('zara99_vendeurs')||'[]');
+  vendeurs.push({nom:nom, tel:tel, boutique:boutique, type:type});
+  localStorage.setItem('zara99_vendeurs', JSON.stringify(vendeurs));
+  let msg = type=='certifie' 
+    ? 'Bonjour Zara99+! Je veux devenir VENDEUR CERTIFIE ✅%0A Nom: '+nom+'%0A Tel: '+tel+'%0A Boutique: '+boutique+'%0A Je vais envoyer ma CNI + Photo boutique (A+C)'
+    : 'Bonjour Zara99+! Je veux devenir VENDEUR SIMPLE ⏳%0A Nom: '+nom+'%0A Tel: '+tel+'%0A Boutique: '+boutique+' (B: Juste WhatsApp)';
+  window.open('https://wa.me/22995180072?text='+msg,'_blank');
+  afficherVendeurs();
+  alert('Demande envoyée !');
+}
+function afficherVendeurs(){
+  let vendeurs=JSON.parse(localStorage.getItem('zara99_vendeurs')||'[]');
+  let div=document.getElementById('liste-vendeurs');
+  if(vendeurs.length==0){ div.innerHTML='Pas encore de vendeur. Sois le premier !'; return; }
+  // Certifiés en premier
+  vendeurs.sort((a,b)=> (a.type=='certifie'?0:1) - (b.type=='
 </body>
 </html>
