@@ -176,5 +176,12 @@ function afficherVendeurs(){
   if(vendeurs.length==0){ div.innerHTML='Pas encore de vendeur. Sois le premier !'; return; }
   // Certifiés en premier
   vendeurs.sort((a,b)=> (a.type=='certifie'?0:1) - (b.type=='
+  div.innerHTML=vendeurs.map(v=>{
+    let badge = v.type=='certifie' ? '<span style="background:#1877F2; color:white; padding:3px 8px; border-radius:10px; font-size:12px;">✅ Certifié</span>' : '<span style="background:#888; color:white; padding:3px 8px; border-radius:10px; font-size:12px;">⏳ Non Certifié</span>';
+    return '<div style="border:1px solid #ddd; padding:10px; border-radius:10px; margin:5px 0;"><b>'+v.nom+'</b> '+badge+'<br>'+v.boutique+'<br>WhatsApp: '+v.tel+'</div>';
+  }).join('');
+}
+afficherVendeurs();
+</script>
 </body>
 </html>
