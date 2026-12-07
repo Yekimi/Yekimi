@@ -63,5 +63,59 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
   <p style="font-size:12px;">✅ Badge bleu vendeur : seul le patron Zara99+ peut vérifier et donner le badge.</p>
 </div>
 <a href="https://wa.me/22995180072" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; text-decoration:none; font-weight:bold;">📱 WhatsApp Zara99+</a>
+<!-- ESPACE CLIENT ZARA99+ -->
+<div id="espace-client" style="padding:20px; max-width:500px; margin:20px auto; background:white; border-radius:15px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+  <h2 style="text-align:center;">👤 Espace Client Zara99+</h2>
+  <p style="text-align:center;">Choisis ce que tu veux faire :</p>
+  
+  <div style="display:flex; gap:10px; justify-content:center;">
+    <button onclick="showTab('suivre')" style="flex:1; padding:12px; background:#25D366; color:white; border:none; border-radius:10px; font-weight:bold;">🔍 Suivre ma commande</button>
+    <button onclick="showTab('commander')" style="flex:1; padding:12px; background:#000; color:white; border:none; border-radius:10px; font-weight:bold;">🛒 Passer une commande</button>
+  </div>
+
+  <!-- SUIVRE -->
+  <div id="tab-suivre" style="margin-top:20px;">
+    <label>Ton numéro WhatsApp :</label><br>
+    <input id="tel-suivi" placeholder="Ex: 95180072" style="width:100%; padding:12px; margin:8px 0; border:1px solid #ddd; border-radius:10px;">
+    <button onclick="voirCommandes()" style="width:100%; padding:12px; background:#25D366; color:white; border:none; border-radius:10px; font-weight:bold;">Voir mes commandes</button>
+    <div id="liste-commandes" style="margin-top:15px;"></div>
+  </div>
+
+  <!-- COMMANDER -->
+  <div id="tab-commander" style="margin-top:20px; display:none;">
+    <input id="nom-c" placeholder="Ton nom" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <input id="tel-c" placeholder="Ton numéro WhatsApp" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <input id="produit-c" placeholder="Qu'est-ce que tu veux acheter ?" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <button onclick="passerCommande()" style="width:100%; padding:12px; background:#000; color:white; border:none; border-radius:10px; font-weight:bold;">Envoyer ma commande sur WhatsApp</button>
+  </div>
+</div>
+
+<script>
+function showTab(t){
+  document.getElementById('tab-suivre').style.display = t=='suivre' ? 'block' : 'none';
+  document.getElementById('tab-commander').style.display = t=='commander' ? 'block' : 'none';
+}
+function passerCommande(){
+  let nom=document.getElementById('nom-c').value;
+  let tel=document.getElementById('tel-c').value;
+  let prod=document.getElementById('produit-c').value;
+  if(!nom||!tel||!prod){ alert('Remplis tout stp'); return; }
+  let cmds=JSON.parse(localStorage.getItem('zara99_cmds')||'[]');
+  let code='ZARA-'+Math.floor(100+Math.random()*900);
+  cmds.push({code:code, nom:nom, tel:tel, produit:prod, statut:'En attente ⏳'});
+  localStorage.setItem('zara99_cmds', JSON.stringify(cmds));
+  let msg='Bonjour Zara99+! Nouvelle commande '+code+'%0A Nom: '+nom+'%0A Tel: '+tel+'%0A Produit: '+prod;
+  window.open('https://wa.me/22995180072?text='+msg,'_blank');
+  alert('Commande '+code+' envoyée ! Garde ce code pour suivre.');
+}
+function voirCommandes(){
+  let tel=document.getElementById('tel-suivi').value;
+  let cmds=JSON.parse(localStorage.getItem('zara99_cmds')||'[]');
+  let miennes=cmds.filter(c=>c.tel.includes(tel));
+  let div=document.getElementById('liste-commandes');
+  if(miennes.length==0){ div.innerHTML='Aucune commande trouvée pour ce numéro.'; return; }
+  div.innerHTML=miennes.map(c=>'<div style="border:1px solid #ddd; padding:10px; border-radius:10px; margin:5px 0;"><b>'+c.code+'</b> - '+c.produit+'<br>Statut: '+c.statut+'</div>').join('');
+}
+</script>
 </body>
 </html>
