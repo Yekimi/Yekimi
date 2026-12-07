@@ -5,225 +5,104 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zara99+ - Marketplace Bénin</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5}
+body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;padding-bottom:80px}
 header{background:#0a7a42;color:white;padding:20px;text-align:center}
 header h1{margin:0;font-size:32px}
 header p{margin:5px 0}
 .search{padding:15px;text-align:center}
 .search input{width:90%;max-width:500px;padding:12px;border-radius:25px;border:1px solid #ccc;font-size:16px}
-h2{padding:0 15px}
+h2{padding:0 15px;display:flex;justify-content:space-between;align-items:center}
+h2 a{font-size:13px;color:#0a7a42;text-decoration:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.card{background:white;border-radius:12px;padding:18px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
-.card span{font-size:32px}
+.card{background:white;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.card img{width:100%;height:110px;object-fit:cover;border-radius:8px;background:#eee}
 .card b{display:block;margin-top:8px}
-.card p{font-size:13px;color:#666;margin:5px 0 0}
-.publish{background:#ff7a00;color:white;text-align:center;padding:16px;margin:15px;border-radius:12px;font-weight:bold;font-size:18px}
+.card p{font-size:13px;color:#666;margin:5px 0}
+.price{color:#0a7a42;font-weight:bold;font-size:16px}
+.btn{border:none;padding:10px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}
+.btn-green{background:#0a7a42;color:white}
+.publish{background:#ff7a00;color:white;text-align:center;padding:16px;margin:15px;border-radius:12px;font-weight:bold;font-size:18px;cursor:pointer;position:fixed;bottom:0;left:0;right:0;margin:0;border-radius:0;z-index:99}
 footer{text-align:center;padding:20px;color:#888;font-size:13px}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:100;overflow:auto}
+.modal-box{background:white;margin:20px;border-radius:15px;padding:20px}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.close{float:right;font-size:24px;cursor:pointer}
 </style>
 </head>
 <body>
-<div style="background:#0a7a42; color:white; padding:18px; border-radius:15px; margin:10px; text-align:center;">
-<h2>✨ ZARA99+ ÉVOLUE - 100% NEUF ✨</h2>
-<div style="background:#FFC107; color:#B00000; font-weight:bold; padding:8px; border-radius:10px;">🕒 OUVERT 7J/7 - 24H/24</div>
-<p>💎 100% NEUF & SCELLÉ D'USINE<br>💎 100% ORIGINAL CERTIFIÉ<br>💎 GARANTIE 12 MOIS + FACTURE</p>
-<p>🏍️ Motos 0KM 📱 Téléphonie 💄 Beauté 🏠 Immobilier & BTP</p>
-<a href="https://wa.me/2290195180072" style="background:#25D366; color:white; padding:12px 20px; border-radius:25px; display:inline-block; text-decoration:none; font-weight:bold;">👉 Commander sur WhatsApp</a>
-<p>WhatsApp: +229 01 95 18 00 72</p>
-</div>
 <header>
 <h1>Zara99+</h1>
 <p>Achetez et vendez au Bénin 🇧🇯</p>
-<p>Godomey • Cotonou • Calavi • Tout le Bénin</p>
+<p>Godomey • Cotonou • Calavi</p>
 </header>
-
 <div class="search">
-<input type="text" placeholder="🔍 Que cherchez-vous ? Ex: iPhone, moto...">
+<input id="searchInput" oninput="filtrer()" type="text" placeholder="🔍 Que cherchez-vous ? Ex: Bazin, Babouche...">
 </div>
-
-<h2>Catégories</h2>
-<div class="grid">
-<div class="card"><span>📱</span><b>Électronique</b><p>Téléphones, PC, TV</p></div>
-<div class="card"><span>🏍️</span><b>Véhicules</b><p>Motos, Voitures</p></div>
-<div class="card"><span>🏠</span><b>Maison</b><p>Meubles, Location</p></div>
-<div class="card"><span>👗</span><b>Mode</b><p>Vêtements, Chaussures</p></div>
-<div class="card"><span>🍲</span><b>Alimentation</b><p>Plats, Produits</p></div>
-<div class="card"><span>💄</span><b>Beauté & Santé</b><p>Soins, Pharmacie</p></div>
-<div class="card"><span>🌿</span><b>Produits Bio</b><p>Naturel, Local</p></div>
-<div class="card"><span>💸</span><b>Transferts d'argent</b><p>MTN, Moov, Flooz</p></div>
-<div class="card"><span>🚕</span><b>Transports</b><p>Zémidjan, Taxi, Voyage</p></div>
-<div class="card"><span>📦</span><b>Autres</b><p>Tout le reste</p></div>
-<div class="card" style="background:#0a7a42;color:white"><span>🛡️</span><b>Multiple Service Assistance</b><p style="color:white">Gardiennage, Ménage, Réparation</p></div>
-...<b>Autres</b>
-<a href="#espace-vendeurs" ...>🏪 Espace Vendeurs</a>
+<h2>Nos Produits Populaires <a href="#" onclick="voirTout();return false;">Voir tout le catalogue →</a></h2>
+<div class="grid" id="listeProduits"></div>
+<div class="publish" onclick="ouvrirPublier()">+ PUBLIER UNE ANNONCE</div>
+<div class="modal" id="modalPublier">
+<div class="modal-box">
+<span class="close" onclick="fermer()">×</span>
+<h3>Publier une annonce</h3>
+<input id="titre" placeholder="Titre : Ex: Babouche Cuir">
+<input id="prix" type="number" placeholder="Prix en FCFA : Ex: 12000">
+<select id="cat"><option>Mode</option><option>Électronique</option><option>Véhicules</option><option>Beauté</option><option>Maison</option><option>Autre</option></select>
+<textarea id="desc" placeholder="Description..."></textarea>
+<input id="photo" placeholder="Lien photo (optionnel)">
+<button class="btn btn-green" onclick="ajouterProduit()">Publier maintenant</button>
+<p style="font-size:12px;color:#888;text-align:center">Après publication, les gens te contactent sur WhatsApp : +229 95180072</p>
 </div>
-<div class="card" style="background:#0a7a42...
-<h2 style="text-align:center">🔥 Nos Produits Populaires</h2>
-
-<div class="grid">
-
-<div class="card">
-🏍️<br><b>Moto Haojue 125 - 0KM</b>
-<p style="color:#0a7a42;font-weight:bold">850.000 FCFA</p>
-<p>100% Neuf - Garantie 12 Mois</p>
-<a href="https://wa.me/22995180072?text=Bonjour%20ZARA99%2B%2C%20je%20veux%20la%20Moto%20Haojue%20125" style="background:#25D366;color:white;padding:10px 15px;border-radius:8px;display:block;text-align:center;text-decoration:none;font-weight:bold">💬 Commander sur WhatsApp</a>
 </div>
-
-<div class="card">
-📱<br><b>iPhone 13 - 128Go Scellé</b>
-<p style="color:#0a7a42;font-weight:bold">385.000 FCFA</p>
-<p>100% Neuf & Scellé d'Usine</p>
-<a href="https://wa.me/22995180072?text=Bonjour%20ZARA99%2B%2C%20je%20veux%20le%20iPhone%2013" style="background:#25D366;color:white;padding:10px 15px;border-radius:8px;display:block;text-align:center;text-decoration:none;font-weight:bold">💬 Commander sur WhatsApp</a>
+<div class="modal" id="modalCatalogue">
+<div class="modal-box">
+<span class="close" onclick="fermer()">×</span>
+<h3>Tout le catalogue</h3>
+<div id="catalogueComplet"></div>
 </div>
-
-<div class="card">
-📱<br><b>Samsung Galaxy A15 Neuf</b>
-<p style="color:#0a7a42;font-weight:bold">115.000 FCFA</p>
-<p>100% Neuf - Garantie 12 Mois</p>
-<a href="https://wa.me/22995180072?text=Bonjour%20ZARA99%2B%2C%20je%20veux%20le%20Samsung%20A15" style="background:#25D366;color:white;padding:10px 15px;border-radius:8px;display:block;text-align:center;text-decoration:none;font-weight:bold">💬 Commander sur WhatsApp</a>
 </div>
-
-<div class="card">
-💄<br><b>Pack Beauté Éclat - Neuf</b>
-<p style="color:#0a7a42;font-weight:bold">25.000 FCFA</p>
-<p>100% Original Certifié</p>
-<a href="https://wa.me/22995180072?text=Bonjour%20ZARA99%2B%2C%20je%20veux%20le%20Pack%20Beaut%C3%A9" style="background:#25D366;color:white;padding:10px 15px;border-radius:8px;display:block;text-align:center;text-decoration:none;font-weight:bold">💬 Commander sur WhatsApp</a>
-</div>
-
-</div>
-<div class="publish">+ PUBLIER UNE ANNONCE</div>
 <footer>© 2026 Zara99+ - Bénin<br>WhatsApp : +229 95180072</footer>
-<!-- WALLET ZARA99+ -->
-<div style="background:#111; color:white; padding:20px; border-radius:15px; margin:20px;">
-  <h2>💰 Mon Portefeuille Zara99+</h2>
-  <p>Solde : <b>0 FCFA</b></p>
-  <p>Recharger avec :</p>
-  <button style="background:#FFCC00; padding:10px; border-radius:10px; border:none; width:100%; margin:5px;">MTN Mobile Money</button>
-  <button style="background:#FF6600; padding:10px; border-radius:10px; border:none; width:100%; margin:5px; color:white;">Moov Money</button>
-  <button style="background:#007BFF; padding:10px; border-radius:10px; border:none; width:100%; margin:5px; color:white;">Carte Bancaire</button>
-  <button style="background:#28a745; padding:10px; border-radius:10px; border:none; width:100%; margin:5px; color:white;">Espèces à la livraison</button>
-  <p style="font-size:12px;">✅ Badge bleu vendeur : seul le patron Zara99+ peut vérifier et donner le badge.</p>
-</div>
-<a href="https://wa.me/22995180072" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; text-decoration:none; font-weight:bold;">📱 WhatsApp Zara99+</a>
-<!-- ESPACE CLIENT ZARA99+ -->
-<div id="espace-client" style="padding:20px; max-width:500px; margin:20px auto; background:white; border-radius:15px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
-  <h2 style="text-align:center;">👤 Espace Client Zara99+</h2>
-  <p style="text-align:center;">Choisis ce que tu veux faire :</p>
-  
-  <div style="display:flex; gap:10px; justify-content:center;">
-    <button onclick="showTab('suivre')" style="flex:1; padding:12px; background:#25D366; color:white; border:none; border-radius:10px; font-weight:bold;">🔍 Suivre ma commande</button>
-    <button onclick="showTab('commander')" style="flex:1; padding:12px; background:#000; color:white; border:none; border-radius:10px; font-weight:bold;">🛒 Passer une commande</button>
-  </div>
-
-  <!-- SUIVRE -->
-  <div id="tab-suivre" style="margin-top:20px;">
-    <label>Ton numéro WhatsApp :</label><br>
-    <input id="tel-suivi" placeholder="Ex: 95180072" style="width:100%; padding:12px; margin:8px 0; border:1px solid #ddd; border-radius:10px;">
-    <button onclick="voirCommandes()" style="width:100%; padding:12px; background:#25D366; color:white; border:none; border-radius:10px; font-weight:bold;">Voir mes commandes</button>
-    <div id="liste-commandes" style="margin-top:15px;"></div>
-  </div>
-
-  <!-- COMMANDER -->
-  <div id="tab-commander" style="margin-top:20px; display:none;">
-    <input id="nom-c" placeholder="Ton nom" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <input id="tel-c" placeholder="Ton numéro WhatsApp" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <input id="produit-c" placeholder="Qu'est-ce que tu veux acheter ?" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <button onclick="passerCommande()" style="width:100%; padding:12px; background:#000; color:white; border:none; border-radius:10px; font-weight:bold;">Envoyer ma commande sur WhatsApp</button>
-  </div>
-</div>
-
 <script>
-function showTab(t){
-  document.getElementById('tab-suivre').style.display = t=='suivre' ? 'block' : 'none';
-  document.getElementById('tab-commander').style.display = t=='commander' ? 'block' : 'none';
+let produits = JSON.parse(localStorage.getItem('zara_produits')) || [
+{titre:"Moto Haojue",prix:650000,cat:"Véhicules",desc:"Moto Haojue en bon état",img:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=400"},
+{titre:"iPhone",prix:150000,cat:"Électronique",desc:"iPhone en bon état",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400"},
+{titre:"Samsung",prix:85000,cat:"Électronique",desc:"Samsung Galaxy",img:"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400"},
+{titre:"Pack Beauté",prix:15000,cat:"Beauté",desc:"Pack beauté complet",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400"},
+{titre:"Babouche Cuir Homme Marron",prix:12000,cat:"Mode",desc:"Babouche Cuir, véritable cuir, très confortable. Pointures 41 à 44. Godomey.",img:"https://images.unsplash.com/photo-1603487742131-4160ec999306?w=400"},
+{titre:"Bazin Riche - 3m",prix:45000,cat:"Mode",desc:"Bazin Riche qualité supérieure, 3m. Toutes couleurs. Parfait pour Boubou.",img:"https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400"},
+{titre:"Dentelle Luxe + 2 Doublures",prix:120000,cat:"Mode",desc:"Dentelle Brodé Luxe avec perles + 2 tissus doublure. Complet mariage.",img:"https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400"}
+];
+function afficher(liste){
+let html="";
+liste.forEach(p=>{
+html+=`<div class="card"><img src="${p.img||'https://via.placeholder.com/400'}"><b>${p.titre}</b><p>${p.desc}</p><div class="price">${p.prix.toLocaleString()} FCFA</div><br><button class="btn btn-green" onclick="window.open('https://wa.me/22995180072?text='+encodeURIComponent('Bonjour Zara99+, je veux : '+p.titre))">WhatsApp</button></div>`;
+});
+document.getElementById('listeProduits').innerHTML=html;
 }
-function passerCommande(){
-  let nom=document.getElementById('nom-c').value;
-  let tel=document.getElementById('tel-c').value;
-  let prod=document.getElementById('produit-c').value;
-  if(!nom||!tel||!prod){ alert('Remplis tout stp'); return; }
-  let cmds=JSON.parse(localStorage.getItem('zara99_cmds')||'[]');
-  let code='ZARA-'+Math.floor(100+Math.random()*900);
-  cmds.push({code:code, nom:nom, tel:tel, produit:prod, statut:'En attente ⏳'});
-  localStorage.setItem('zara99_cmds', JSON.stringify(cmds));
-  let msg='Bonjour Zara99+! Nouvelle commande '+code+'%0A Nom: '+nom+'%0A Tel: '+tel+'%0A Produit: '+prod;
-  window.open('https://wa.me/22995180072?text='+msg,'_blank');
-  alert('Commande '+code+' envoyée ! Garde ce code pour suivre.');
+function filtrer(){
+let q=document.getElementById('searchInput').value.toLowerCase();
+afficher(produits.filter(p=>p.titre.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
 }
-function voirCommandes(){
-  let tel=document.getElementById('tel-suivi').value;
-  let cmds=JSON.parse(localStorage.getItem('zara99_cmds')||'[]');
-  let miennes=cmds.filter(c=>c.tel.includes(tel));
-  let div=document.getElementById('liste-commandes');
-  if(miennes.length==0){ div.innerHTML='Aucune commande trouvée pour ce numéro.'; return; }
-  div.innerHTML=miennes.map(c=>'<div style="border:1px solid #ddd; padding:10px; border-radius:10px; margin:5px 0;"><b>'+c.code+'</b> - '+c.produit+'<br>Statut: '+c.statut+'</div>').join('');
+function ouvrirPublier(){document.getElementById('modalPublier').style.display='block';}
+function voirTout(){
+let html="";
+produits.forEach(p=>{html+=`<p><b>${p.titre}</b> - ${p.prix.toLocaleString()} FCFA<br><small>${p.desc}</small></p><hr>`});
+document.getElementById('catalogueComplet').innerHTML=html;
+document.getElementById('modalCatalogue').style.display='block';
 }
+function fermer(){document.querySelectorAll('.modal').forEach(m=>m.style.display='none');}
+function ajouterProduit(){
+let t=document.getElementById('titre').value;
+let pr=document.getElementById('prix').value;
+let c=document.getElementById('cat').value;
+let d=document.getElementById('desc').value;
+let ph=document.getElementById('photo').value;
+if(!t||!pr){alert("Mets le titre et le prix !");return;}
+produits.unshift({titre:t,prix:parseInt(pr),cat:c,desc:d,img:ph});
+localStorage.setItem('zara_produits',JSON.stringify(produits));
+afficher(produits);fermer();alert("Annonce publiée ! ✅");
+}
+afficher(produits);
 </script>
-<!-- ESPACE VENDEURS ZARA99+ -->
-<div id="espace-vendeurs" style="padding:20px; max-width:500px; margin:20px auto; background:white; border-radius:15px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
-  <h2 style="text-align:center;">🏪 Espace Vendeurs Zara99+</h2>
-  <p style="text-align:center;">Choisis ton type de vendeur :</p>
-  
-  <div style="display:flex; gap:10px; justify-content:center;">
-    <button onclick="showVendeur('certifie')" style="flex:1; padding:12px; background:#1877F2; color:white; border:none; border-radius:10px; font-weight:bold;">✅ Vendeur Certifié</button>
-    <button onclick="showVendeur('simple')" style="flex:1; padding:12px; background:#888; color:white; border:none; border-radius:10px; font-weight:bold;">⏳ Vendeur Non Certifié</button>
-  </div>
-
-  <!-- CERTIFIE -->
-  <div id="vendeur-certifie" style="margin-top:20px;">
-    <p style="font-size:13px;">Pour être certifié, envoie : <b>A) Photo CNI + C) Photo boutique + WhatsApp</b><br>Badge bleu, tu apparaîtras en premier.</p>
-    <input id="nom-vc" placeholder="Ton nom / Nom boutique" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <input id="tel-vc" placeholder="Ton numéro WhatsApp" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <input id="boutique-vc" placeholder="Nom de ta boutique / Ce que tu vends" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <button onclick="inscrireVendeur('certifie')" style="width:100%; padding:12px; background:#1877F2; color:white; border:none; border-radius:10px; font-weight:bold;">Demander Certification ✅</button>
-  </div>
-
-  <!-- SIMPLE -->
-  <div id="vendeur-simple" style="margin-top:20px; display:none;">
-    <p style="font-size:13px;">Vendeur simple : <b>B) Juste ton WhatsApp</b><br>Badge gris, tu peux vendre aussi.</p>
-    <input id="nom-vs" placeholder="Ton nom / Nom boutique" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <input id="tel-vs" placeholder="Ton numéro WhatsApp" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <input id="boutique-vs" placeholder="Ce que tu vends" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <button onclick="inscrireVendeur('simple')" style="width:100%; padding:12px; background:#888; color:white; border:none; border-radius:10px; font-weight:bold;">Devenir Vendeur Simple ⏳</button>
-  </div>
-
-  <h3 style="margin-top:20px;">Nos Vendeurs :</h3>
-  <div id="liste-vendeurs"></div>
-</div>
-
-<script>
-function showVendeur(t){
-  document.getElementById('vendeur-certifie').style.display = t=='certifie' ? 'block' : 'none';
-  document.getElementById('vendeur-simple').style.display = t=='simple' ? 'block' : 'none';
-}
-function inscrireVendeur(type){
-  let suffix = type=='certifie' ? 'vc' : 'vs';
-  let nom=document.getElementById('nom-'+suffix).value;
-  let tel=document.getElementById('tel-'+suffix).value;
-  let boutique=document.getElementById('boutique-'+suffix).value;
-  if(!nom||!tel||!boutique){ alert('Remplis tout stp'); return; }
-  let vendeurs=JSON.parse(localStorage.getItem('zara99_vendeurs')||'[]');
-  vendeurs.push({nom:nom, tel:tel, boutique:boutique, type:type});
-  localStorage.setItem('zara99_vendeurs', JSON.stringify(vendeurs));
-  let msg = type=='certifie' 
-    ? 'Bonjour Zara99+! Je veux devenir VENDEUR CERTIFIE ✅%0A Nom: '+nom+'%0A Tel: '+tel+'%0A Boutique: '+boutique+'%0A Je vais envoyer ma CNI + Photo boutique (A+C)'
-    : 'Bonjour Zara99+! Je veux devenir VENDEUR SIMPLE ⏳%0A Nom: '+nom+'%0A Tel: '+tel+'%0A Boutique: '+boutique+' (B: Juste WhatsApp)';
-  window.open('https://wa.me/22995180072?text='+msg,'_blank');
-  afficherVendeurs();
-  alert('Demande envoyée !');
-}
-function afficherVendeurs(){
-  let vendeurs=JSON.parse(localStorage.getItem('zara99_vendeurs')||'[]');
-  let div=document.getElementById('liste-vendeurs');
-  if(vendeurs.length==0){ div.innerHTML='Pas encore de vendeur. Sois le premier !'; return; }
-  // Certifiés en premier
-  vendeurs.sort((a,b)=> (a.type=='certifie'?0:1) - (b.type=='
-  div.innerHTML=vendeurs.map(v=>{
-    let badge = v.type=='certifie' ? '<span style="background:#1877F2; color:white; padding:3px 8px; border-radius:10px; font-size:12px;">✅ Certifié</span>' : '<span style="background:#888; color:white; padding:3px 8px; border-radius:10px; font-size:12px;">⏳ Non Certifié</span>';
-    return '<div style="border:1px solid #ddd; padding:10px; border-radius:10px; margin:5px 0;"><b>'+v.nom+'</b> '+badge+'<br>'+v.boutique+'<br>WhatsApp: '+v.tel+'</div>';
-  }).join('');
-}
-afficherVendeurs();
-</script>
-
 </body>
 </html>
